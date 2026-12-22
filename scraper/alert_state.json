@@ -1,62 +1,62 @@
 {
   "MBPZ-2026-09-28-O072-0085": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-O072-0138": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-O072-0295": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-P071-0244": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q074-0171": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q074-0172": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q074-0603": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q073-0308": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q081-0785": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-R073-0436": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-O054-0150": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q083-0691": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q092-0043": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q092-0050": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-28-Q092-0058": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": true
   },
   "MBPZ-2026-09-14-Q073-0418": {
@@ -716,7 +716,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-04-13-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-04-13-L051-0189": {
@@ -772,7 +772,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-04-06-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-04-06-R071-0316": {
@@ -796,7 +796,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-23-O074-0366": {
-    "status": "Continued",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-03-23-Q081-0786": {
@@ -804,7 +804,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-23-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-03-23-P073-0375": {
@@ -864,7 +864,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-16-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-03-16-O074-0003": {
@@ -872,7 +872,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-16-O074-0366": {
-    "status": "Continued",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-03-09-Q074-0011": {
@@ -892,7 +892,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-09-O074-0366": {
-    "status": "Under Review",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-03-09-P071-0023": {
@@ -944,7 +944,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-03-02-O074-0366": {
-    "status": "Under Review",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-02-23-P071-0023": {
@@ -972,7 +972,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-02-23-O074-0366": {
-    "status": "Continued",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-02-23-R073-0315": {
@@ -1028,11 +1028,11 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-02-16-O074-0366": {
-    "status": "Under Review",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-02-09-O074-0366": {
-    "status": "Continued",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-02-09-P071-0200": {
@@ -1068,7 +1068,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-02-02-O074-0366": {
-    "status": "Continued",
+    "status": "Approved",
     "hearing_reminded": true
   },
   "MBPZ-2026-02-02-P071-0200": {
@@ -1096,7 +1096,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-01-26-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-01-26-K008-0010": {
@@ -1140,7 +1140,7 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-01-12-Q073-0373": {
-    "status": "Approved",
+    "status": "Continued",
     "hearing_reminded": true
   },
   "MBPZ-2026-01-12-N041-0057": {
@@ -1480,43 +1480,43 @@
     "hearing_reminded": true
   },
   "MBPZ-2026-10-12-O072-0211": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-O072-0279": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-P071-0454": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-P074-0200": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-Q074-0157": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-N041-0012": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-O073-0160": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-P074-0083": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-Q092-0034": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-10-12-Q092-0038": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-09-21-O072-0138": {
@@ -1804,27 +1804,27 @@
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-O074-0175": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-P071-0317": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q072-0179": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q074-0026": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q074-0189": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-R081-0005": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-J005-0065": {
@@ -1832,63 +1832,63 @@
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-K003-0157": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-K008-0047": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-L081-0123": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-M043-0225": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-O054-0161": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-T062-0191": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-J009-0140": {
-    "status": "Approved",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-K008-0076": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-O081-0088": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-M072-0100": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-P061-0149": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q093-0291": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q091-0464": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q091-0467": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q092-0020": {
-    "status": "Pending Hearing",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-11-09-Q073-0519": {
@@ -1904,11 +1904,11 @@
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-Q081-0048": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-14-O074-0453": {
-    "status": "Under Review",
+    "status": "Decision Issued",
     "hearing_reminded": false
   },
   "MBPZ-2026-12-07-Q074-0189": {
