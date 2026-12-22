@@ -182,14 +182,28 @@ def find_pdf_url(results_page_url):
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if ".pdf" in href.lower() and "hearing-results" in href.lower():
-            return href
+            return urljoin(results_page_url, href)
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if ".pdf" in href.lower() and "download" in a.get_text().lower():
-            return href
+            return urljoin(results_page_url, href)
     for a in soup.find_all("a", href=True):
         if ".pdf" in a["href"].lower():
-            return a["href"]
+            return urljoin(results_page_url, a["href"])
+    # The PDF might be embedded (iframe/object/embed) rather than a plain
+    # <a> link - this is the kind of site-markup change that silently broke
+    # every single one of the lookups above on 2026-12-21 (0/21 results
+    # pages matched, despite every page fetching fine), so check these too.
+    for tag in soup.find_all(["iframe", "embed", "object"]):
+        src = tag.get("src") or tag.get("data")
+        if src and ".pdf" in src.lower():
+            return urljoin(results_page_url, src)
+    # Last resort: scan the raw page source for any absolute .pdf URL, in
+    # case it's built by inline JS or sits in an attribute none of the above
+    # checks look at.
+    match = re.search(r'https?://[^\s"\'<>]+\.pdf', str(soup), re.IGNORECASE)
+    if match:
+        return match.group(0)
     return None
 
 
@@ -550,9 +564,67 @@ def scrape_detail(post, outcomes_lookup=None, geocache=None):
     return items
 
 
+# Statuses that come from confirmed hearing-results evidence (a posted PDF
+# outcome, a "Hearing Result" post, or a textual withdrawal note) rather
+# than just the default assumed from an agenda listing. An item should
+# never silently fall back from one of these to an unresolved status on its
+# own (same parcel+date id) between runs - if that happens, it's a scraping
+# failure this run (e.g. 2026-12-21, when every single results page failed
+# to yield a PDF link - see find_pdf_url), not a real-world reversal.
+RESOLVED_STATUSES = {
+    "Approved", "Denied", "Withdrawn", "Continued", "Tabled",
+    "No Action", "Decision Issued",
+}
+UNRESOLVED_STATUSES = {"Under Review", "Pending Hearing"}
+
+
+def load_previous_statuses(out_path):
+    """{id: status} from the last committed output, for the regression guard."""
+    if not os.path.exists(out_path):
+        return {}
+    try:
+        with open(out_path) as f:
+            prev = json.load(f)
+        return {
+            item["id"]: item.get("status")
+            for item in prev.get("items", [])
+            if item.get("id")
+        }
+    except Exception as e:
+        log.warning("Couldn't load previous output for regression-guard: %s", e)
+        return {}
+
+
+def guard_against_status_regression(items, prev_statuses):
+    """
+    Keep an item's previously-resolved status if this run would otherwise
+    revert it to an unresolved one. See RESOLVED_STATUSES docstring above -
+    this only ever fires because of an upstream scraping failure, not a
+    legitimate change, so there's no real case where overriding is wrong.
+    """
+    reverted = 0
+    for item in items:
+        prev_status = prev_statuses.get(item["id"])
+        if item["status"] in UNRESOLVED_STATUSES and prev_status in RESOLVED_STATUSES:
+            log.warning(
+                "Status regression guard: %s would drop from %r to %r - keeping %r",
+                item["id"], prev_status, item["status"], prev_status,
+            )
+            item["status"] = prev_status
+            reverted += 1
+    if reverted:
+        log.warning(
+            "Status regression guard kept %d item(s) at their last known resolved status "
+            "(this usually means a results PDF/page failed to parse this run - worth checking)",
+            reverted,
+        )
+
+
 def run(months=12, out="public/permitwatch_data.json", pretty=False):
     cutoff = datetime.now() - timedelta(days=months * 30)
     log.info("Scraping from %s to today", cutoff.strftime("%Y-%m-%d"))
+
+    prev_statuses = load_previous_statuses(out)
 
     posts = get_hearing_links(cutoff)
     if not posts:
@@ -576,6 +648,7 @@ def run(months=12, out="public/permitwatch_data.json", pretty=False):
                 all_items.append(item)
 
     all_items.sort(key=lambda x: x.get("hearing_date") or "", reverse=True)
+    guard_against_status_regression(all_items, prev_statuses)
 
     tc = {}
     for i in all_items:
