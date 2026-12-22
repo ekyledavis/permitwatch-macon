@@ -153,15 +153,40 @@ def is_intown(a, lat=None, lng=None):
     return any(s in l for s in INTOWN)
 
 
-def getpage(url):
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=20)
-        r.raise_for_status()
-        time.sleep(1.2)
-        return BeautifulSoup(r.text, "html.parser")
-    except Exception as e:
-        log.warning("Failed %s: %s", url, e)
-        return None
+def getpage(url, max_retries=4):
+    """
+    mbpz.org started intermittently 429-ing this scraper (observed on both
+    2026-12-21 and 2026-12-22 runs, hitting ordinary agenda/detail pages as
+    well as results pages) badly enough to silently drop ~50% of items on
+    some runs. Retry with backoff - honoring Retry-After when the server
+    sends one - instead of giving up on the first 429.
+    """
+    backoff = 5
+    for attempt in range(max_retries + 1):
+        try:
+            r = requests.get(url, headers=HEADERS, timeout=20)
+            if r.status_code in (429, 503):
+                if attempt >= max_retries:
+                    log.warning("Giving up on %s after %d retries (still %s)", url, max_retries, r.status_code)
+                    return None
+                wait = backoff
+                retry_after = r.headers.get("Retry-After")
+                if retry_after:
+                    try:
+                        wait = max(wait, float(retry_after))
+                    except ValueError:
+                        pass
+                log.warning("%s from %s, waiting %.0fs before retry %d/%d", r.status_code, url, wait, attempt + 1, max_retries)
+                time.sleep(wait)
+                backoff = min(backoff * 2, 60)
+                continue
+            r.raise_for_status()
+            time.sleep(1.2)
+            return BeautifulSoup(r.text, "html.parser")
+        except Exception as e:
+            log.warning("Failed %s: %s", url, e)
+            return None
+    return None
 
 
 def parsedate(t):
@@ -198,12 +223,16 @@ def find_pdf_url(results_page_url):
         src = tag.get("src") or tag.get("data")
         if src and ".pdf" in src.lower():
             return urljoin(results_page_url, src)
-    # Last resort: scan the raw page source for any absolute .pdf URL, in
-    # case it's built by inline JS or sits in an attribute none of the above
-    # checks look at.
-    match = re.search(r'https?://[^\s"\'<>]+\.pdf', str(soup), re.IGNORECASE)
-    if match:
-        return match.group(0)
+    # Last resort: scan the raw page source for a .pdf URL, in case it's
+    # built by inline JS or sits in an attribute none of the above checks
+    # look at. Observed in production: without the "result" filter this
+    # matches an unrelated sidebar link present on every page
+    # (Approved-2027-PZ-Meeting-Schedule.pdf), so require some indication
+    # it's actually this page's results document rather than grabbing the
+    # first .pdf URL anywhere on the page.
+    for match in re.finditer(r'https?://[^\s"\'<>]+\.pdf', str(soup), re.IGNORECASE):
+        if "result" in match.group(0).lower():
+            return match.group(0)
     return None
 
 
@@ -578,15 +607,15 @@ RESOLVED_STATUSES = {
 UNRESOLVED_STATUSES = {"Under Review", "Pending Hearing"}
 
 
-def load_previous_statuses(out_path):
-    """{id: status} from the last committed output, for the regression guard."""
+def load_previous_items(out_path):
+    """{id: item} from the last committed output, for both guards below."""
     if not os.path.exists(out_path):
         return {}
     try:
         with open(out_path) as f:
             prev = json.load(f)
         return {
-            item["id"]: item.get("status")
+            item["id"]: item
             for item in prev.get("items", [])
             if item.get("id")
         }
@@ -595,7 +624,7 @@ def load_previous_statuses(out_path):
         return {}
 
 
-def guard_against_status_regression(items, prev_statuses):
+def guard_against_status_regression(items, prev_items):
     """
     Keep an item's previously-resolved status if this run would otherwise
     revert it to an unresolved one. See RESOLVED_STATUSES docstring above -
@@ -604,7 +633,7 @@ def guard_against_status_regression(items, prev_statuses):
     """
     reverted = 0
     for item in items:
-        prev_status = prev_statuses.get(item["id"])
+        prev_status = prev_items.get(item["id"], {}).get("status")
         if item["status"] in UNRESOLVED_STATUSES and prev_status in RESOLVED_STATUSES:
             log.warning(
                 "Status regression guard: %s would drop from %r to %r - keeping %r",
@@ -620,11 +649,45 @@ def guard_against_status_regression(items, prev_statuses):
         )
 
 
+def carry_forward_missing_items(all_items, prev_items, cutoff):
+    """
+    mbpz.org has been intermittently 429-ing this scraper badly enough to
+    drop ~50% of items on some runs (observed: total_items swinging
+    412/428/177/418/213 week to week in Dec 2026) - a detail page that
+    fails to fetch just silently vanishes that permit from the site. If a
+    previously-known item is missing from this run's output, carry its old
+    data forward instead, as long as it's still within the scrape window
+    (so posts that genuinely age out past --months still drop normally).
+    """
+    seen_ids = {item["id"] for item in all_items}
+    carried = 0
+    for item_id, prev_item in prev_items.items():
+        if item_id in seen_ids:
+            continue
+        date_str = prev_item.get("hearing_date") or prev_item.get("submitted")
+        if not date_str:
+            continue
+        try:
+            item_date = datetime.strptime(date_str, "%Y-%m-%d")
+        except ValueError:
+            continue
+        if item_date < cutoff:
+            continue  # legitimately aged out of the scrape window
+        all_items.append(prev_item)
+        carried += 1
+    if carried:
+        log.warning(
+            "Carried forward %d item(s) missing from this run's scrape - "
+            "likely rate-limited (see 429/503 warnings above), not actually gone",
+            carried,
+        )
+
+
 def run(months=12, out="public/permitwatch_data.json", pretty=False):
     cutoff = datetime.now() - timedelta(days=months * 30)
     log.info("Scraping from %s to today", cutoff.strftime("%Y-%m-%d"))
 
-    prev_statuses = load_previous_statuses(out)
+    prev_items = load_previous_items(out)
 
     posts = get_hearing_links(cutoff)
     if not posts:
@@ -647,8 +710,9 @@ def run(months=12, out="public/permitwatch_data.json", pretty=False):
                 seen.add(item["id"])
                 all_items.append(item)
 
+    carry_forward_missing_items(all_items, prev_items, cutoff)
     all_items.sort(key=lambda x: x.get("hearing_date") or "", reverse=True)
-    guard_against_status_regression(all_items, prev_statuses)
+    guard_against_status_regression(all_items, prev_items)
 
     tc = {}
     for i in all_items:
