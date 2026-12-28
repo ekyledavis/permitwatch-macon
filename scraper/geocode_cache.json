@@ -1601,5 +1601,50 @@
     "neighborhood": "Macon",
     "lat": null,
     "lng": null
+  },
+  "925 elm st": {
+    "neighborhood": "Macon",
+    "lat": 32.8276721,
+    "lng": -83.6431776
+  },
+  "308 lombard ln": {
+    "neighborhood": "Macon",
+    "lat": 32.7537151,
+    "lng": -83.7339124
+  },
+  "2525 beech ave": {
+    "neighborhood": "Macon",
+    "lat": 32.8350199,
+    "lng": -83.6612972
+  },
+  "5591 i-475": {
+    "neighborhood": "Macon",
+    "lat": 32.8954906,
+    "lng": -83.7825154
+  },
+  "4350 & 4330 bloomfield dr ext": {
+    "neighborhood": "Macon",
+    "lat": null,
+    "lng": null
+  },
+  "1057 bass rd & 5580 rivoli dr": {
+    "neighborhood": "North Macon",
+    "lat": null,
+    "lng": null
+  },
+  "5320 zebulon rd": {
+    "neighborhood": "Castlegate",
+    "lat": 32.8795132,
+    "lng": -83.738987
+  },
+  "3566, 3574 antioch rd and 3521, 3535, 3539, 3533 antioch ct": {
+    "neighborhood": "Macon",
+    "lat": null,
+    "lng": null
+  },
+  "480, 468, 464, 460 greter st and 3532, 3538, 3530, 3514 antioch ct": {
+    "neighborhood": "Macon",
+    "lat": null,
+    "lng": null
   }
 }
