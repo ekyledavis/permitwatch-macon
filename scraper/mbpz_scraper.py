@@ -297,8 +297,22 @@ def parse_results_pdf(pdf_url):
 
 
 def build_outcomes_lookup(results_posts):
-    """Build master lookup of {parcel_number: outcome} from all Results PDFs."""
-    all_outcomes = {}
+    """
+    Build master lookup of {parcel_number: outcome} from all Results PDFs.
+
+    A single parcel can be reported on more than one Results page over time
+    (continued at one hearing, decided at a later one) - e.g. parcel
+    Q073-0373 was "Continued" per the 2026-03-23 results PDF and later
+    "Approved" per the 2026-04-13 one. results_posts is newest-first, so a
+    naive dict.update() per post lets whichever is processed *last* win -
+    which is the *oldest* post, since we walk newest-to-oldest - silently
+    overwriting a newer, more authoritative outcome with a stale one.
+    Track each outcome's source post date and only let a newer source
+    override an older one, so the result always reflects the most recent
+    evidence regardless of iteration order or which pages happen to parse
+    successfully in a given run.
+    """
+    best = {}  # parcel -> (post_date, outcome)
     for post in results_posts:
         log.info("Getting outcomes: %s", post["title"])
         pdf_url = find_pdf_url(post["url"])
@@ -307,7 +321,11 @@ def build_outcomes_lookup(results_posts):
             continue
         log.info("  PDF: %s", pdf_url)
         outcomes = parse_results_pdf(pdf_url)
-        all_outcomes.update(outcomes)
+        for parcel, outcome in outcomes.items():
+            existing = best.get(parcel)
+            if existing is None or post["date"] >= existing[0]:
+                best[parcel] = (post["date"], outcome)
+    all_outcomes = {parcel: outcome for parcel, (_, outcome) in best.items()}
     log.info("Total outcomes in lookup: %d", len(all_outcomes))
     return all_outcomes
 
